@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "tier-tagger",
   "version": "${version}",
-  "name": "TierTagger",
-  "description": "Display player's PvP Tiers in their nametag!",
-  "authors": ["uku", "netiyiy (original creator)"],
+  "name": "ZenoTiers",
+  "description": "Display ZenoPvP player tiers in their nametag, powered by zenotiers.apps.bot-hosting.cloud!",
+  "authors": ["uku", "netiyiy (original creator)", "ZenoTiers fork"],
   "contact": {
     "sources": "https://github.com/mctiers-dev/TierTagger.git"
   },

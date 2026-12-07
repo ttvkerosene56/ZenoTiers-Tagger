@@ -9,9 +9,11 @@ import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
@@ -61,7 +63,7 @@ public record PlayerInfo(String uuid, String name, Map<String, Ranking> rankings
     );
 
     public static CompletableFuture<PlayerInfo> get(HttpClient client, UUID uuid) {
-        String endpoint = TierTagger.getManager().getConfig().getApiUrl() + "/profile/" + uuid.toString().replace("-", "");
+        String endpoint = TierTagger.getManager().getConfig().getApiUrl() + "/v2/profile/" + uuid.toString().replace("-", "");
         final HttpRequest request = HttpRequest.newBuilder(URI.create(endpoint)).GET().build();
 
         return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
@@ -73,7 +75,7 @@ public record PlayerInfo(String uuid, String name, Map<String, Ranking> rankings
     }
 
     public static CompletableFuture<Map<String, Ranking>> getRankings(HttpClient client, UUID uuid) {
-        String endpoint = TierTagger.getManager().getConfig().getApiUrl() + "/rankings/" + uuid.toString().replace("-", "");
+        String endpoint = TierTagger.getManager().getConfig().getApiUrl() + "/v2/profile/" + uuid.toString().replace("-", "") + "/rankings";
         final HttpRequest request = HttpRequest.newBuilder(URI.create(endpoint)).GET().build();
 
         return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
@@ -85,7 +87,7 @@ public record PlayerInfo(String uuid, String name, Map<String, Ranking> rankings
     }
 
     public static CompletableFuture<PlayerInfo> search(HttpClient client, String query) {
-        String endpoint = TierTagger.getManager().getConfig().getApiUrl() + "/search_profile/" + query;
+        String endpoint = TierTagger.getManager().getConfig().getApiUrl() + "/v2/profile/by-name/" + URLEncoder.encode(query, StandardCharsets.UTF_8);
         final HttpRequest request = HttpRequest.newBuilder(URI.create(endpoint)).GET().build();
 
         return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
