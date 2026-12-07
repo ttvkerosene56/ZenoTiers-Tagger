@@ -142,17 +142,10 @@
     },
     {
       "type": "bitmap",
-      "file": "zenotiers:tierlists/mctiers.png",
+      "file": "zenotiers:tierlists/zeno.png",
       "ascent": 10,
       "height": 12,
-      "chars": ["\uE901"]
-    },
-    {
-      "type": "bitmap",
-      "file": "zenotiers:tierlists/subtiers.png",
-      "ascent": 10,
-      "height": 12,
-      "chars": ["\uE902"]
+      "chars": ["\uE903"]
     }
   ]
 }
