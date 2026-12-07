@@ -10,8 +10,6 @@ import java.util.Optional;
 @Getter
 @AllArgsConstructor
 public enum TierList {
-    MCTIERS("MCTiers", "https://mctiers.net/api", '\uE901'),
-    SUBTIERS("SubTiers", "https://subtiers.net/api", '\uE902'),
     ZENO("ZenoTiers", "https://zenotiers.apps.bot-hosting.cloud/api", '\uE903'),
     ;
 
