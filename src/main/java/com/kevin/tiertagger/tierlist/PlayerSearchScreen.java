@@ -33,13 +33,13 @@ public class PlayerSearchScreen extends CloseableScreen {
 
     @Override
     protected void init() {
-        String username = I18n.translate("tiertagger.search.user");
+        String username = I18n.translate("zenotiers.search.user");
         this.textField = this.addSelectableChild(new TextInputWidget(this.width / 2 - 100, 116, 200, 20,
                 "", s -> {
         }, username, s -> s.matches("[a-zA-Z0-9_-]+"), 32));
 
         this.searchButton = this.addDrawableChild(
-                ButtonWidget.builder(Text.translatable("tiertagger.search"), button -> this.loadAndShowProfile())
+                ButtonWidget.builder(Text.translatable("zenotiers.search"), button -> this.loadAndShowProfile())
                         .dimensions(this.width / 2 - 100, this.height / 4 + 96 + 12, 200, 20)
                         .build()
         );
@@ -67,7 +67,7 @@ public class PlayerSearchScreen extends CloseableScreen {
     private void loadAndShowProfile() {
         String username = this.textField.getText();
         this.searching = true;
-        this.searchButton.setMessage(Text.translatable("tiertagger.search.loading"));
+        this.searchButton.setMessage(Text.translatable("zenotiers.search.loading"));
 
         ApiServices services = MinecraftClient.getInstance().getApiServices();
         CompletableFuture<PlayerSkinWidget> skinFuture = CompletableFuture.supplyAsync(() -> {
@@ -85,10 +85,10 @@ public class PlayerSearchScreen extends CloseableScreen {
                 .thenAccept(screen -> MinecraftClient.getInstance().execute(() -> MinecraftClient.getInstance().setScreen(screen)))
                 .whenComplete((v, t) -> {
                     if (t != null) {
-                        Ukutils.sendToast(Text.translatable("tiertagger.search.unknown"), null);
+                        Ukutils.sendToast(Text.translatable("zenotiers.search.unknown"), null);
                     }
                     this.searching = false;
-                    this.searchButton.setMessage(Text.translatable("tiertagger.search"));
+                    this.searchButton.setMessage(Text.translatable("zenotiers.search"));
                 });
     }
 

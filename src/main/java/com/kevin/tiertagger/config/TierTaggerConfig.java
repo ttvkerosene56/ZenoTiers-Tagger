@@ -65,9 +65,9 @@ public class TierTaggerConfig implements Serializable {
     @Getter
     @AllArgsConstructor
     public enum HighestMode implements StringTranslatable {
-        NEVER("never", "tiertagger.highest.never"),
-        NOT_FOUND("not_found", "tiertagger.highest.not_found"),
-        ALWAYS("always", "tiertagger.highest.always"),
+        NEVER("never", "zenotiers.highest.never"),
+        NOT_FOUND("not_found", "zenotiers.highest.not_found"),
+        ALWAYS("always", "zenotiers.highest.always"),
         ;
 
         private final String name;

@@ -8,8 +8,7 @@
   ],
   "client": [
     "MixinPlayerListHud",
-    "MixinTextDisplayEntityRenderer",
-    "MixinTitleScreen"
+    "MixinTextDisplayEntityRenderer"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -2,8 +2,6 @@ package com.kevin.tiertagger;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
 import com.kevin.tiertagger.config.TierTaggerConfig;
 import com.kevin.tiertagger.model.GameMode;
 import com.kevin.tiertagger.model.PlayerInfo;
@@ -12,9 +10,6 @@ import lombok.Getter;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.fabricmc.loader.api.Version;
-import net.fabricmc.loader.api.VersionParsingException;
-import net.minecraft.SharedConstants;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.entity.Entity;
@@ -29,24 +24,18 @@ import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.net.URI;
-import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
 
 public class TierTagger implements ModInitializer {
-    public static final String MOD_ID = "tiertagger";
-    private static final String UPDATE_URL_FORMAT = "https://api.modrinth.com/v2/project/dpkYdLu5/version?game_versions=%s";
+    public static final String MOD_ID = "zenotiers";
 
     public static final Gson GSON = new GsonBuilder().create();
 
@@ -57,11 +46,6 @@ public class TierTagger implements ModInitializer {
     @Getter
     private static final HttpClient client = HttpClient.newHttpClient();
 
-    // === version checker stuff ===
-    @Getter
-    private static Version latestVersion = null;
-    private static final AtomicBoolean isObsolete = new AtomicBoolean(false);
-
     @Override
     public void onInitialize() {
         TierCache.init();
@@ -71,7 +55,7 @@ public class TierTagger implements ModInitializer {
                         .then(argument("player", PlayerArgumentType.player())
                                 .executes(TierTagger::displayTierInfo))));
 
-        Ukutils.registerKeybinding(new KeyBinding("tiertagger.keybind.gamemode", GLFW.GLFW_KEY_UNKNOWN, KeyBinding.Category.create(Identifier.of("tiertagger", "key"))),
+        Ukutils.registerKeybinding(new KeyBinding("zenotiers.keybind.gamemode", GLFW.GLFW_KEY_UNKNOWN, KeyBinding.Category.create(Identifier.of("zenotiers", "key"))),
                 mc -> {
                     GameMode next = TierCache.findNextMode(manager.getConfig().getGameMode());
                     manager.getConfig().setGameMode(next.id());
@@ -81,8 +65,6 @@ public class TierTagger implements ModInitializer {
                         mc.player.sendMessage(message, true);
                     }
                 });
-
-        checkForUpdates();
     }
 
     public static Text appendTier(UUID uuid, Text text) {
@@ -170,7 +152,7 @@ public class TierTagger implements ModInitializer {
         if (rankings.isPresent()) {
             ctx.getSource().sendFeedback(printPlayerInfo(selector.name(), rankings.get()));
         } else {
-            ctx.getSource().sendFeedback(Text.of("[TierTagger] Searching..."));
+            ctx.getSource().sendFeedback(Text.of("[ZenoTiers] Searching..."));
             TierCache.searchPlayer(selector.name())
                     .thenAccept(p -> MinecraftClient.getInstance().execute(() -> ctx.getSource().sendFeedback(printPlayerInfo(selector.name(), p.rankings()))))
                     .exceptionally(t -> {
@@ -205,47 +187,5 @@ public class TierTagger implements ModInitializer {
         } else {
             return manager.getConfig().getTierColors().getOrDefault(tier, 0xD3D3D3);
         }
-    }
-
-    private static void checkForUpdates() {
-        String versionParam = "[\"%s\"]".formatted(SharedConstants.getGameVersion().name());
-        String fullUrl = UPDATE_URL_FORMAT.formatted(URLEncoder.encode(versionParam, StandardCharsets.UTF_8));
-
-        HttpRequest request = HttpRequest.newBuilder(URI.create(fullUrl)).GET().build();
-
-        client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
-                .thenApply(r -> {
-                    String body = r.body();
-                    JsonArray array = GSON.fromJson(body, JsonArray.class);
-
-                    if (!array.isEmpty()) {
-                        JsonObject root = array.get(0).getAsJsonObject();
-
-                        String versionName = root.get("name").getAsString();
-                        if (versionName != null && versionName.toLowerCase(Locale.ROOT).startsWith("[o")) {
-                            isObsolete.set(true);
-                        }
-
-                        String latestVer = root.get("version_number").getAsString();
-                        try {
-                            return Version.parse(latestVer);
-                        } catch (VersionParsingException e) {
-                            logger.warn("Could not parse version number {}", latestVer);
-                        }
-                    }
-
-                    return null;
-                })
-                .exceptionally(t -> {
-                    logger.warn("Error checking for updates", t);
-                    return null;
-                }).thenAccept(v -> {
-                    logger.info("Found latest version {}", v.getFriendlyString());
-                    latestVersion = v;
-                });
-    }
-
-    public static boolean isObsolete() {
-        return isObsolete.get();
     }
 }

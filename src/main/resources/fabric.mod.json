@@ -1,15 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "tier-tagger",
+  "id": "zenotiers",
   "version": "${version}",
   "name": "ZenoTiers",
   "description": "Display ZenoPvP player tiers in their nametag, powered by zenotiers.apps.bot-hosting.cloud!",
   "authors": ["uku", "netiyiy (original creator)", "ZenoTiers fork"],
-  "contact": {
-    "sources": "https://github.com/mctiers-dev/TierTagger.git"
-  },
   "license": "MPL-2.0",
-  "icon": "assets/tier-tagger/icon.png",
+  "icon": "assets/zenotiers/icon.png",
   "environment": "client",
   "entrypoints": {
     "main": [
