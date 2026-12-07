@@ -1,4 +1,4 @@
-rootProject.name = "tiertagger"
+rootProject.name = "zenotiers"
 
 pluginManagement {
     repositories {

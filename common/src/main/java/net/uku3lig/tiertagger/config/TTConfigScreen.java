@@ -26,7 +26,7 @@ public class TTConfigScreen extends TabbedConfigScreen<TierTaggerConfig> {
     private final String onOpenApiUrl;
 
     public TTConfigScreen(Screen parent) {
-        super("TierTagger Config", parent, TierTagger.getManager());
+        super("ZenoTiers Config", parent, TierTagger.getManager());
         this.onOpenApiUrl = TierTagger.getManager().getConfig().getApiUrl();
     }
 
@@ -37,8 +37,8 @@ public class TTConfigScreen extends TabbedConfigScreen<TierTaggerConfig> {
             this.manager.saveConfig();
             TierCache.init();
             Component tlName = TierList.findByUrl(config.getApiUrl()).map(TierList::getName).map(Component::literal)
-                    .orElse(Component.translatable("tiertagger.config.custom"));
-            Ukutils.sendToast(Component.translatable("tiertagger.config.changed", tlName), Component.translatable("tiertagger.config.reloading"));
+                    .orElse(Component.translatable("zenotiers.config.custom"));
+            Ukutils.sendToast(Component.translatable("zenotiers.config.changed", tlName), Component.translatable("zenotiers.config.reloading"));
         }
 
         super.onClose();
@@ -51,28 +51,28 @@ public class TTConfigScreen extends TabbedConfigScreen<TierTaggerConfig> {
 
     public class MainSettingsTab extends ButtonTab<TierTaggerConfig> {
         public MainSettingsTab() {
-            super("tiertagger.config", TTConfigScreen.this.manager);
+            super("zenotiers.config", TTConfigScreen.this.manager);
         }
 
         @Override
         protected WidgetCreator[] getWidgets(TierTaggerConfig config) {
             return new WidgetCreator[]{
-                    CyclingOption.ofBoolean("tiertagger.config.enabled", config.isEnabled(), config::setEnabled),
-                    new CyclingOption<>("tiertagger.config.gamemode", TierCache.getGamemodes(), config.getGameMode(), m -> config.setGameMode(m.id()), m -> Component.literal(m.title()),
-                            m -> m.isNone() ? Tooltip.create(Component.translatable("tiertagger.config.gamemode.none")) : null, !config.getGameMode().isNone()),
-                    CyclingOption.ofBoolean("tiertagger.config.retired", config.isShowRetired(), config::setShowRetired),
-                    CyclingOption.ofTranslatableEnum("tiertagger.config.highest", TierTaggerConfig.HighestMode.class, config.getHighestMode(), config::setHighestMode, OptionInstance.cachedConstantTooltip(Component.translatable("tiertagger.config.highest.desc"))),
-                    CyclingOption.ofBoolean("tiertagger.config.icons", config.isShowIcons(), config::setShowIcons),
-                    CyclingOption.ofBoolean("tiertagger.config.playerList", config.isPlayerList(), config::setPlayerList),
-                    new SimpleButton("tiertagger.clear", _ -> TierCache.clearCache()),
-                    new ScreenOpenButton("tiertagger.config.search", PlayerSearchScreen::new)
+                    CyclingOption.ofBoolean("zenotiers.config.enabled", config.isEnabled(), config::setEnabled),
+                    new CyclingOption<>("zenotiers.config.gamemode", TierCache.getGamemodes(), config.getGameMode(), m -> config.setGameMode(m.id()), m -> Component.literal(m.title()),
+                            m -> m.isNone() ? Tooltip.create(Component.translatable("zenotiers.config.gamemode.none")) : null, !config.getGameMode().isNone()),
+                    CyclingOption.ofBoolean("zenotiers.config.retired", config.isShowRetired(), config::setShowRetired),
+                    CyclingOption.ofTranslatableEnum("zenotiers.config.highest", TierTaggerConfig.HighestMode.class, config.getHighestMode(), config::setHighestMode, OptionInstance.cachedConstantTooltip(Component.translatable("zenotiers.config.highest.desc"))),
+                    CyclingOption.ofBoolean("zenotiers.config.icons", config.isShowIcons(), config::setShowIcons),
+                    CyclingOption.ofBoolean("zenotiers.config.playerList", config.isPlayerList(), config::setPlayerList),
+                    new SimpleButton("zenotiers.clear", _ -> TierCache.clearCache()),
+                    new ScreenOpenButton("zenotiers.config.search", PlayerSearchScreen::new)
             };
         }
     }
 
     public class TierlistTab extends GridLayoutTab {
         public TierlistTab() {
-            super(Component.translatable("tiertagger.config.tierlists"));
+            super(Component.translatable("zenotiers.config.tierlists"));
             TierTaggerConfig config = TTConfigScreen.this.manager.getConfig();
             Optional<TierList> current = TierList.findByUrl(config.getApiUrl());
 
@@ -91,11 +91,11 @@ public class TTConfigScreen extends TabbedConfigScreen<TierTaggerConfig> {
                     .toList();
 
             TextInputWidget customInput = new TextInputWidget(0, 0, 210, 20, config.getApiUrl(), config::setApiUrl,
-                    Component.translatable("tiertagger.config.apiUrl").getString(),
+                    Component.translatable("zenotiers.config.apiUrl").getString(),
                     this::isValidURI, 1000);
             customInput.visible = current.isEmpty();
 
-            AbstractWidget customButton = new SimpleButton(Component.translatable("tiertagger.config.custom"), self -> {
+            AbstractWidget customButton = new SimpleButton(Component.translatable("zenotiers.config.custom"), self -> {
                 buttons.forEach(w -> w.active = true);
                 customInput.visible = true;
                 self.active = false;
@@ -117,7 +117,7 @@ public class TTConfigScreen extends TabbedConfigScreen<TierTaggerConfig> {
 
     public class ColorsTab extends ButtonTab<TierTaggerConfig> {
         protected ColorsTab() {
-            super("tiertagger.colors", TTConfigScreen.this.manager);
+            super("zenotiers.colors", TTConfigScreen.this.manager);
         }
 
         @Override
@@ -131,7 +131,7 @@ public class TTConfigScreen extends TabbedConfigScreen<TierTaggerConfig> {
                     .map(e -> new ColorOption(e.getKey(), e.getValue(), val -> config.getTierColors().put(e.getKey(), val)))
                     .collect(Collectors.toList());
 
-            tiers.addLast(new ColorOption("tiertagger.colors.retired", config.getRetiredColor(), config::setRetiredColor));
+            tiers.addLast(new ColorOption("zenotiers.colors.retired", config.getRetiredColor(), config::setRetiredColor));
 
             return tiers.toArray(WidgetCreator[]::new);
         }

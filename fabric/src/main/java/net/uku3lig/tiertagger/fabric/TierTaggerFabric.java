@@ -48,7 +48,7 @@ public class TierTaggerFabric implements ClientModInitializer {
         if (rankings.isPresent()) {
             ctx.getSource().sendFeedback(printPlayerInfo(selector.name(), rankings.get()));
         } else {
-            ctx.getSource().sendFeedback(Component.literal("[TierTagger] Searching..."));
+            ctx.getSource().sendFeedback(Component.literal("[ZenoTiers] Searching..."));
             TierCache.searchPlayer(selector.name())
                     .thenAccept(p -> Minecraft.getInstance().execute(() -> ctx.getSource().sendFeedback(printPlayerInfo(selector.name(), p.rankings()))))
                     .exceptionally(_ -> {

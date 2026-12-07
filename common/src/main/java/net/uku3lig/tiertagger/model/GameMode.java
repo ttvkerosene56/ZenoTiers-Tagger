@@ -41,12 +41,15 @@ public record GameMode(String id, String title) {
         return switch (this.id) {
             case "axe" -> Pair.of('\uE701', TextColor.fromLegacyFormat(ChatFormatting.GREEN));
             case "mace" -> Pair.of('\uE702', TextColor.fromLegacyFormat(ChatFormatting.GRAY));
-            case "nethop", "neth_pot" -> Pair.of('\uE703', TextColor.fromRgb(0x7d4a40));
+            case "nethop", "neth_pot", "nethpot" -> Pair.of('\uE703', TextColor.fromRgb(0x7d4a40));
             case "pot" -> Pair.of('\uE704', TextColor.fromRgb(0xff0000));
             case "smp" -> Pair.of('\uE705', TextColor.fromRgb(0xeccb45));
             case "sword" -> Pair.of('\uE706', TextColor.fromRgb(0xa4fdf0));
             case "uhc" -> Pair.of('\uE707', TextColor.fromLegacyFormat(ChatFormatting.RED));
-            case "vanilla" -> Pair.of('\uE708', TextColor.fromLegacyFormat(ChatFormatting.LIGHT_PURPLE));
+            case "vanilla", "crystal" -> Pair.of('\uE708', TextColor.fromLegacyFormat(ChatFormatting.LIGHT_PURPLE));
+            case "cart" -> Pair.of('\uE809', TextColor.fromLegacyFormat(ChatFormatting.GRAY));
+            case "diamondsmp" -> Pair.of('\uE806', TextColor.fromRgb(0x8c668b));
+            case "spearmace" -> Pair.of('\uE812', TextColor.fromRgb(0x579b8c));
             case "bed" -> Pair.of('\uE801', TextColor.fromRgb(0xff0000));
             case "bow" -> Pair.of('\uE802', TextColor.fromRgb(0x663d10));
             case "creeper" -> Pair.of('\uE803', TextColor.fromLegacyFormat(ChatFormatting.GREEN));

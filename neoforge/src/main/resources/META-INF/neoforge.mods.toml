@@ -3,30 +3,29 @@ loaderVersion = "[4,)"
 license = "MIT"
 
 [[mods]]
-modId = "tiertagger"
-displayName = "TierTagger"
+modId = "zenotiers"
+displayName = "ZenoTiers"
 version = "${version}"
 
-iconFile = "assets/tiertagger/icon.png"
-authors = "uku, netiyiy (original creator)"
-description = "Display player's PvP Tiers in their nametag!"
-displayURL = "https://modrinth.com/project/dpkYdLu5"
+iconFile = "assets/zenotiers/icon.png"
+authors = "uku, netiyiy (original creator), ZenoTiers fork"
+description = "Display ZenoPvP player tiers in their nametag, powered by zenotiers.apps.bot-hosting.cloud!"
 
-[[dependencies.tiertagger]]
+[[dependencies.zenotiers]]
 modId = "minecraft"
 type = "required"
 versionRange = "[26.3,)"
 ordering = "NONE"
 side = "CLIENT"
 
-[[dependencies.tiertagger]]
+[[dependencies.zenotiers]]
 modId = "neoforge"
 type = "required"
 versionRange = "[26.3.0.0-beta,)"
 ordering = "NONE"
 side = "CLIENT"
 
-[[dependencies.tiertagger]]
+[[dependencies.zenotiers]]
 modId = "ukulib"
 type = "required"
 versionRange = "[2.2.0,3)"

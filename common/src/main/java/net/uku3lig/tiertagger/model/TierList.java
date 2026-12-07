@@ -12,6 +12,7 @@ import java.util.Optional;
 public enum TierList {
     MCTIERS("MCTiers", "https://mctiers.net/api", '\uE901'),
     SUBTIERS("SubTiers", "https://subtiers.net/api", '\uE902'),
+    ZENO("ZenoTiers", "https://zenotiers.apps.bot-hosting.cloud/api", '\uE903'),
     ;
 
     private final String name;
@@ -20,7 +21,7 @@ public enum TierList {
 
     public Component styledName(boolean current) {
         if (current) {
-            return Component.translatable("tiertagger.config.selectedTL", icon, name);
+            return Component.translatable("zenotiers.config.selectedTL", icon, name);
         } else {
             return Component.literal(icon + " " + name);
         }

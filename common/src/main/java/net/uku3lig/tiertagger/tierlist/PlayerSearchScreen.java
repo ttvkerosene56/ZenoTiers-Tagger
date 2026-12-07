@@ -34,12 +34,12 @@ public class PlayerSearchScreen extends CloseableScreen {
 
     @Override
     protected void init() {
-        String username = I18n.get("tiertagger.search.user");
+        String username = I18n.get("zenotiers.search.user");
         this.textField = this.addWidget(new TextInputWidget(this.width / 2 - 100, 116, 200, 20,
                 "", _ -> {}, username, s -> s.matches("[a-zA-Z0-9_-]+"), 32));
 
         this.searchButton = this.addRenderableWidget(
-                Button.builder(Component.translatable("tiertagger.search"), _ -> this.loadAndShowProfile())
+                Button.builder(Component.translatable("zenotiers.search"), _ -> this.loadAndShowProfile())
                         .bounds(this.width / 2 - 100, this.height / 4 + 96 + 12, 200, 20)
                         .build()
         );
@@ -67,7 +67,7 @@ public class PlayerSearchScreen extends CloseableScreen {
     private void loadAndShowProfile() {
         String username = this.textField.getValue();
         this.searching = true;
-        this.searchButton.setMessage(Component.translatable("tiertagger.search.loading"));
+        this.searchButton.setMessage(Component.translatable("zenotiers.search.loading"));
 
         Services services = Minecraft.getInstance().services();
         CompletableFuture<PlayerSkinWidget> skinFuture = CompletableFuture.supplyAsync(() -> {
@@ -85,10 +85,10 @@ public class PlayerSearchScreen extends CloseableScreen {
                 .thenAccept(screen -> Minecraft.getInstance().execute(() -> Minecraft.getInstance().gui.setScreen(screen)))
                 .whenComplete((_, t) -> {
                     if (t != null) {
-                        Ukutils.sendToast(Component.translatable("tiertagger.search.unknown"), null);
+                        Ukutils.sendToast(Component.translatable("zenotiers.search.unknown"), null);
                     }
                     this.searching = false;
-                    this.searchButton.setMessage(Component.translatable("tiertagger.search"));
+                    this.searchButton.setMessage(Component.translatable("zenotiers.search"));
                 });
     }
 

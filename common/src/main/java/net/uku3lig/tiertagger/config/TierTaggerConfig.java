@@ -19,7 +19,7 @@ import java.util.Optional;
 @AllArgsConstructor
 public class TierTaggerConfig implements Serializable {
     private boolean enabled = true;
-    private String gameMode = "vanilla";
+    private String gameMode = "crystal";
     private boolean showRetired = true;
     private HighestMode highestMode = HighestMode.NOT_FOUND;
     private boolean showIcons = true;
@@ -34,7 +34,7 @@ public class TierTaggerConfig implements Serializable {
      * <p>the field was renamed to do a little trolling and force it setting to the default value in players' config</p>
      * <p>previous name(s): {@code baseUrl}</p>
      */
-    private String apiUrl = TierList.MCTIERS.getUrl();
+    private String apiUrl = TierList.ZENO.getUrl();
 
     public GameMode getGameMode() {
         Optional<GameMode> opt = TierCache.findMode(this.gameMode);
@@ -66,9 +66,9 @@ public class TierTaggerConfig implements Serializable {
     @Getter
     @AllArgsConstructor
     public enum HighestMode implements StringTranslatable {
-        NEVER("never", "tiertagger.highest.never"),
-        NOT_FOUND("not_found", "tiertagger.highest.not_found"),
-        ALWAYS("always", "tiertagger.highest.always"),
+        NEVER("never", "zenotiers.highest.never"),
+        NOT_FOUND("not_found", "zenotiers.highest.not_found"),
+        ALWAYS("always", "zenotiers.highest.always"),
         ;
 
         private final String name;
